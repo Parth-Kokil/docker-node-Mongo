@@ -1,70 +1,243 @@
-## demo app - developing with Docker
+# Docker-Node-Mongo
 
-This demo app shows a simple user profile app set up using 
-- index.html with pure js and css styles
-- nodejs backend with express module
-- mongodb for data storage
+A lightweight full-stack demo application showcasing how to build and run a containerized Node.js application with MongoDB using Docker.
 
-All components are docker-based
+## Tech Stack
 
-### With Docker
+- Frontend: HTML, CSS, Vanilla JavaScript
+- Backend: Node.js + Express
+- Database: MongoDB
+- Database UI: Mongo Express
+- Containerization: Docker & Docker Compose
 
-#### To start the application
+---
 
-Step 1: Create docker network
+## Project Overview
 
-    docker network create mongo-network 
+This project demonstrates:
 
-Step 2: start mongodb 
+- Running MongoDB in Docker
+- Connecting a Node.js application to MongoDB
+- Managing MongoDB visually using Mongo Express
+- Container networking with Docker
+- Multi-service orchestration using Docker Compose
 
-    docker run -d -p 27017:27017 -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=password --name mongodb --net mongo-network mongo    
+---
 
-Step 3: start mongo-express
-    
-    docker run -d -p 8081:8081 -e ME_CONFIG_MONGODB_ADMINUSERNAME=admin -e ME_CONFIG_MONGODB_ADMINPASSWORD=password --net mongo-network --name mongo-express -e ME_CONFIG_MONGODB_SERVER=mongodb mongo-express   
+## Architecture
 
-_NOTE: creating docker-network in optional. You can start both containers in a default network. In this case, just emit `--net` flag in `docker run` command_
+```text
+Browser
+   │
+   ▼
+Node.js Application (Port 3000)
+   │
+   ▼
+MongoDB (Port 27017)
+   │
+   ▼
+Mongo Express UI (Port 8081/8080)
+```
 
-Step 4: open mongo-express from browser
+---
 
-    http://localhost:8081
+# Running the Application with Docker
 
-Step 5: create `user-account` _db_ and `users` _collection_ in mongo-express
+## 1. Create a Docker Network
 
-Step 6: Start your nodejs application locally - go to `app` directory of project 
+```bash
+docker network create mongo-network
+```
 
-    npm install 
-    node server.js
-    
-Step 7: Access you nodejs application UI from browser
+---
 
-    http://localhost:3000
+## 2. Start MongoDB Container
 
-### With Docker Compose
+```bash
+docker run -d \
+  -p 27017:27017 \
+  -e MONGO_INITDB_ROOT_USERNAME=admin \
+  -e MONGO_INITDB_ROOT_PASSWORD=password \
+  --name mongodb \
+  --net mongo-network \
+  mongo
+```
 
-#### To start the application
+---
 
-Step 1: start mongodb and mongo-express
+## 3. Start Mongo Express
 
-    docker-compose -f docker-compose.yaml up
-    
-_You can access the mongo-express under localhost:8080 from your browser_
-    
-Step 2: in mongo-express UI - create a new database "my-db"
+```bash
+docker run -d \
+  -p 8081:8081 \
+  -e ME_CONFIG_MONGODB_ADMINUSERNAME=admin \
+  -e ME_CONFIG_MONGODB_ADMINPASSWORD=password \
+  -e ME_CONFIG_MONGODB_SERVER=mongodb \
+  --name mongo-express \
+  --net mongo-network \
+  mongo-express
+```
 
-Step 3: in mongo-express UI - create a new collection "users" in the database "my-db"       
-    
-Step 4: start node server 
+---
 
-    npm install
-    node server.js
-    
-Step 5: access the nodejs application from browser 
+## 4. Access Mongo Express
 
-    http://localhost:3000
+Open in browser:
 
-#### To build a docker image from the application
+```text
+http://localhost:8081
+```
 
-    docker build -t my-app:1.0 .       
-    
-The dot "." at the end of the command denotes location of the Dockerfile.
+Default Login Credentials:
+
+```text
+Username: admin
+Password: pass
+```
+
+---
+
+## 5. Create Database & Collection
+
+Inside Mongo Express:
+
+- Create Database: `user-account`
+- Create Collection: `users`
+
+---
+
+## 6. Start the Node.js Application
+
+Navigate to the application directory:
+
+```bash
+npm install
+node server.js
+```
+
+---
+
+## 7. Access the Application
+
+Open in browser:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# Running with Docker Compose
+
+## Start Services
+
+```bash
+docker compose up -d
+```
+
+---
+
+## Access Mongo Express
+
+```text
+http://localhost:8080
+```
+
+---
+
+## Create Database & Collection
+
+Using Mongo Express:
+
+- Database: `my-db`
+- Collection: `users`
+
+---
+
+## Start Node.js Server
+
+```bash
+npm install
+node server.js
+```
+
+---
+
+## Access the Application
+
+```text
+http://localhost:3000
+```
+
+---
+
+# Build Docker Image for Application
+
+```bash
+docker build -t my-app:1.0 .
+```
+
+---
+
+# Useful Docker Commands
+
+## View Running Containers
+
+```bash
+docker ps
+```
+
+## View Container Logs
+
+```bash
+docker logs <container-name>
+```
+
+## Stop Containers
+
+```bash
+docker stop mongodb mongo-express
+```
+
+## Remove Containers
+
+```bash
+docker rm mongodb mongo-express
+```
+
+---
+
+# Project Structure
+
+```text
+DOCKER-NODE-MONGO/
+│
+├── app/
+│   ├── server.js
+│   ├── package.json
+│   └── public/
+│
+├── docker-compose.yaml
+├── Dockerfile
+└── README.md
+```
+
+---
+
+# Learning Objectives
+
+This project is useful for understanding:
+
+- Docker container basics
+- Docker networking
+- MongoDB integration with Node.js
+- Service orchestration using Docker Compose
+- Building portable development environments
+
+---
+
+# Author
+
+Parth
+
+---
